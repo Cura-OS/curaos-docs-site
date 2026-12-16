@@ -49,6 +49,31 @@ describe("scripts/pin-guard.sh - supply-chain pins", () => {
     expect(r.stdout + r.stderr).toContain("pin-guard: PASS");
     expect(r.status).toBe(0);
   });
+
+  for (const prefix of ["      - uses: ", "      - name: Checkout\n        uses: "]) {
+    test(`validates action pins for ${JSON.stringify(prefix)}`, () => {
+      const fixture = mkdtempSync(join(tmpdir(), "pin-guard-"));
+      try {
+        mkdirSync(join(fixture, "scripts"));
+        mkdirSync(join(fixture, ".github/workflows"), { recursive: true });
+        const script = join(fixture, "scripts/pin-guard.sh");
+        writeFileSync(script, readFileSync(join(ROOT, "scripts/pin-guard.sh"), "utf8"));
+        const workflow = join(fixture, ".github/workflows/ci.yml");
+        const check = (ref: string) => {
+          writeFileSync(workflow, `jobs:\n  ci:\n    steps:\n${prefix}${ref}\n`);
+          return spawnSync("bash", [script], { cwd: fixture, encoding: "utf8" });
+        };
+        const pinned = check(`actions/checkout@${"a".repeat(40)}`);
+        expect(pinned.status).toBe(0);
+        expect(pinned.stdout).toContain("pin-guard: PASS");
+        const floating = check("actions/checkout@v4");
+        expect(floating.status).toBe(1);
+        expect(floating.stderr).toContain("Action not SHA-pinned");
+      } finally {
+        rmSync(fixture, { recursive: true, force: true });
+      }
+    });
+  }
 });
 
 describe("hosting - air-gap invariants", () => {

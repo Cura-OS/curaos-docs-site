@@ -22,10 +22,10 @@ while IFS= read -r line; do
   case "$ref" in
     ./*|docker://*) continue ;;
   esac
-  if ! printf '%s' "$ref" | grep -Eq '@[0-9a-f]{40}$'; then
+  if ! grep -Eq '@[0-9a-f]{40}$' <<< "$ref"; then
     err "Action not SHA-pinned: $ref"
   fi
-done < <(grep -rhoE '^\s*uses:\s*\S+' .github/workflows/ 2>/dev/null || true)
+done < <(grep -rhoE '^[[:space:]]*(-[[:space:]]*)?uses:[[:space:]]*[^[:space:]]+' .github/workflows/ 2>/dev/null || true)
 [[ $fail -eq 0 ]] && note "OK"
 
 # 2. Base images must be digest-pinned (FROM ...@sha256:<64hex>).
@@ -33,7 +33,7 @@ note "2 Dockerfile base images digest-pinned"
 while IFS= read -r f; do
   while IFS= read -r from; do
     img="${from#FROM }"
-    if ! printf '%s' "$img" | grep -Eq '@sha256:[0-9a-f]{64}'; then
+    if ! grep -Eq '@sha256:[0-9a-f]{64}' <<< "$img"; then
       err "Base image not digest-pinned in $f: $img"
     fi
   done < <(grep -E '^FROM ' "$f" || true)
@@ -45,10 +45,10 @@ note "3 Python requirements exact-pinned"
 if [[ -f requirements.txt ]]; then
   while IFS= read -r req; do
     [[ -z "$req" || "$req" == \#* ]] && continue
-    if ! printf '%s' "$req" | grep -Eq '=='; then
+    if ! grep -Eq '==' <<< "$req"; then
       err "Python dep not exact-pinned: $req"
     fi
-    if printf '%s' "$req" | grep -Eq '>=|~=|\*|\^'; then
+    if grep -Eq '>=|~=|\*|\^' <<< "$req"; then
       err "Python dep uses a floating range: $req"
     fi
   done < requirements.txt
@@ -61,7 +61,7 @@ note "4 manifest image refs digest-pinned or release-placeholder"
 while IFS= read -r ref; do
   img="$(printf '%s' "$ref" | sed -E 's/.*image:\s*//; s/^- //; s/"//g' | tr -d ' ')"
   [[ -z "$img" ]] && continue
-  if printf '%s' "$img" | grep -Eq '@sha256:[0-9a-f]{64}|DIGEST_PINNED_AT_RELEASE'; then
+  if grep -Eq '@sha256:[0-9a-f]{64}|DIGEST_PINNED_AT_RELEASE' <<< "$img"; then
     continue
   fi
   err "Manifest image not digest-pinned/placeholder: $img"

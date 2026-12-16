@@ -58,7 +58,7 @@ EN_DASH="$(printf '\xe2\x80\x93')" # U+2013 en-dash, UTF-8 E2 80 93
 exclude_args=()
 for d in "${EXCLUDES[@]}"; do exclude_args+=(--exclude-dir="$d"); done
 
-if printf '%s' "$EM_DASH" | grep -qP '\x{2014}' 2>/dev/null; then
+if grep -qP '\x{2014}' 2>/dev/null <<< "$EM_DASH"; then
   # grep -rIlP: 0 = match listed, 1 = no match, >1 = real error.
   hits="$(grep -rIlP "${exclude_args[@]}" '[\x{2014}\x{2013}]' "${targets[@]}")" && status=0 || status=$?
   engine="grep -P"

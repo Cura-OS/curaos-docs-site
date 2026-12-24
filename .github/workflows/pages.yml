@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # has the pinned Python; ubuntu-latest no longer does
     timeout-minutes: 15
     environment:
       name: github-pages

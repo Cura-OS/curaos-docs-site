@@ -82,10 +82,10 @@ describe("hosting - air-gap invariants", () => {
     expect(df).toMatch(/FROM nginx:[^@]+@sha256:[0-9a-f]{64}/);
   });
 
-  test("GitHub workflows are workflow_dispatch-only (no push/pr/schedule auto-trigger)", () => {
+  test("the Pages workflow publishes on a merge to main or by hand only (no pr/schedule trigger)", () => {
     const wf = readFileSync(join(ROOT, ".github/workflows/pages.yml"), "utf8");
-    expect(wf).toMatch(/on:\s*\n\s*workflow_dispatch:/);
-    expect(wf).not.toMatch(/^\s*push:/m);
+    expect(wf).toMatch(/^on:\n  push:\n    branches: \[main\]\n  workflow_dispatch:\n\n/m);
+    expect(wf.match(/^\s*push:/gm)).toHaveLength(1);
     expect(wf).not.toMatch(/^\s*pull_request:/m);
     expect(wf).not.toMatch(/^\s*schedule:/m);
   });

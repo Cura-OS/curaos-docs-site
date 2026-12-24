@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate:
     name: validate
-    runs-on: ubuntu-24.04 # has the pinned Python; ubuntu-latest no longer does
+    runs-on: ubuntu-latest
     steps:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
@@ -26,7 +26,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
-          python-version: "3.12.7"
+          python-version: "3.12.16"
 
       - name: Install the site builder
         run: pip install -r requirements.txt

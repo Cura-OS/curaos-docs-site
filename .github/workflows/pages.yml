@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-24.04 # has the pinned Python; ubuntu-latest no longer does
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
       name: github-pages
@@ -39,7 +39,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
-          python-version: "3.12.7"
+          python-version: "3.12.16"
 
       - name: Install toolchain
         run: |

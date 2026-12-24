@@ -6,8 +6,8 @@ the prerequisites. The exact commands depend on your environment; treat the
 snippets as the target flow.
 
 !!! note "Pre-1.0"
-    The self-host story is hardening along the roadmap. The live reference
-    deployment runs on a single-node Kubernetes (k3d) cluster. Multi-node and
+    The self-host story is hardening along the roadmap. Our own reference
+    installation used a single-node Kubernetes (k3d) cluster; there is no public demo at the moment. Multi-node and
     full air-gap installs are supported by design and validated incrementally.
 
 ## Deployment models
@@ -18,7 +18,7 @@ same artifacts.
 | Model | Tenancy | Notes |
 | --- | --- | --- |
 | Cloud SaaS | Per tenant (schema or DB) | Vendor managed, horizontal scale |
-| On-prem | Single tenant | Your infrastructure, overlays opt-in. This is how the live reference runs. |
+| On-prem | Single tenant | Your infrastructure, overlays opt-in. This is how our reference installation was run. |
 | Hybrid | Vendor control plane + your data plane | Audit and secrets stay on your infrastructure |
 | Home lab / air-gap | Single tenant, offline | Same artifacts, zero external calls |
 
@@ -60,13 +60,12 @@ The platform comes up in layers. The neutral core first, then any overlays.
    wired to the API gateway and to OIDC.
 
 6. **Edge and auth.** Point your ingress and (optionally) the public edge at the
-   apps and the API gateway, and wire up Pocket-ID for OIDC. See
+   apps and the API gateway, and wire up OIDC sign-in. See
    [Auth setup](../auth/index.md).
 
 ```bash
 # Illustrative of the target flow; adapt to your cluster + registry.
-git clone https://github.com/Cura-Care-Oriented-Stack/curaos
-cd curaos
+# The main repository is not public yet.
 
 # Install the umbrella chart (neutral core); add overlays per tenant.
 helm install curaos <umbrella-chart>   # illustrative
@@ -84,7 +83,7 @@ curl -s https://<your-host>/api/v1/party/healthz      # 200 when party is up
 curl -s https://<your-host>/api/v1/<domain>/healthz   # 200 when that service is up
 ```
 
-Then open the admin app, sign in through Pocket-ID, and confirm a tenant loads.
+Then open the admin app, sign in, and confirm a tenant loads.
 The [API reference](../api/index.md) lists the service path prefixes you can probe.
 
 ## Air-gap

@@ -1,7 +1,7 @@
 # Auth setup
 
-CuraOS authenticates through OpenID Connect (OIDC). The reference deployment uses
-**Pocket-ID** as the identity provider, with the **Authorization Code flow plus
+CuraOS authenticates through OpenID Connect (OIDC). CuraOS brings its
+**own identity service** as the identity provider, with the **Authorization Code flow plus
 PKCE**. This page covers the flow, what each app and the API expect, and how to
 wire up your own provider.
 
@@ -9,20 +9,20 @@ wire up your own provider.
 
 All public web apps and the API gateway speak the same OIDC flow:
 
-1. The user opens an app and is redirected to Pocket-ID (the IdP is hosted at
+1. The user opens an app and is redirected to the identity service (the IdP is hosted at
    your provider host, `https://<auth-host>`).
 2. The app starts an **Authorization Code + PKCE** request (a public client, no
    client secret in the browser; PKCE protects the code exchange).
-3. The user authenticates at Pocket-ID and is redirected back to the app with an
+3. The user authenticates there and is redirected back to the app with an
    authorization code.
 4. The app exchanges the code (with the PKCE verifier) for an ID token and an
    access token.
 5. The app calls the API gateway with the access token as a bearer token.
 
 ```
-User -> App -> Pocket-ID (<auth-host>)   [authorize + PKCE]
+User -> App -> Identity (<auth-host>)   [authorize + PKCE]
      <- code <-
-App  -> Pocket-ID  [token exchange + PKCE verifier]
+App  -> Identity   [token exchange + PKCE verifier]
      <- id_token + access_token <-
 App  -> API gateway (<your-host>)  [Authorization: Bearer <access_token>]
 ```
@@ -37,7 +37,7 @@ client-secret flow in the browser.
 
 ## What the API expects
 
-The API gateway accepts the access token Pocket-ID issues:
+The API gateway accepts the access token the identity service issues:
 
 ```bash
 curl https://<your-host>/api/v1/party \
@@ -53,7 +53,7 @@ an approval path with a logged emergency-access option.
 For a self-hosted install, stand up an OIDC provider and configure each app and
 the gateway against it.
 
-1. **Run an OIDC provider.** The reference uses Pocket-ID. Any standards-
+1. **Run an OIDC provider.** CuraOS brings its own. Any standards-
    compliant OIDC provider that supports Authorization Code + PKCE will work.
 
 2. **Register the clients.** Register each app as a public client with PKCE
@@ -68,7 +68,7 @@ the gateway against it.
 4. **Map roles.** Map provider groups/claims onto CuraOS roles so RBAC applies.
 
 !!! tip "Air-gap"
-    Pocket-ID self-hosts cleanly with no external dependency, which keeps the
+    The identity service has no external dependency, which keeps the
     OIDC path viable in an offline or air-gap install. Host the IdP inside the
     same cluster or network as the rest of CuraOS.
 

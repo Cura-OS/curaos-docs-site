@@ -36,7 +36,7 @@ the contract's versioned deprecation window.
 
 A typical integration:
 
-1. **Authenticate.** Obtain an OIDC access token from Pocket-ID (Authorization
+1. **Authenticate.** Obtain an OIDC access token from the identity service (Authorization
    Code + PKCE for interactive clients). See [Auth setup](../auth/index.md).
 
 2. **Read or write through the gateway.** Call the relevant domain under its

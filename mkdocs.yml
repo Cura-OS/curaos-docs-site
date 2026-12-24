@@ -17,7 +17,7 @@ site_description: >-
   CuraOS: composable, self-hosted-first care platform. Customer and operator
   documentation: getting started, install, architecture, apps guide, API
   reference, auth setup, integration, and runbooks.
-site_url: ""
+site_url: !ENV [DOCS_SITE_URL, ""]
 use_directory_urls: true
 docs_dir: .build-workspace/docs
 site_dir: site

@@ -59,7 +59,7 @@ Tenant data isolation
 
 ## The real stack
 
-The live reference deployment runs as composable services on Kubernetes:
+The reference deployment is built as composable services on Kubernetes:
 
 - **Runtime**: Kubernetes (k3d in the reference), one workload per service.
 - **Data**: PostgreSQL managed by the CloudNativePG (CNPG) operator, one
@@ -67,8 +67,8 @@ The live reference deployment runs as composable services on Kubernetes:
 - **Eventing**: durable, versioned events as the primary cross-service contract
   (outbox pattern, stable topic naming).
 - **API**: a gateway in front of the services, routing by path prefix.
-- **Identity**: Pocket-ID as the OIDC provider (Authorization Code with PKCE).
-- **Edge**: ingress-nginx in-cluster; Caddy plus Cloudflare for the public edge.
+- **Identity**: CuraOS's own identity service as the OIDC provider (Authorization Code with PKCE).
+- **Edge**: ingress-nginx in-cluster; Caddy for a public edge.
 
 ## Boundaries that must not break
 

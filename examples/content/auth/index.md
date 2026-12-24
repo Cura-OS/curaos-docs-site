@@ -68,9 +68,9 @@ the gateway against it.
 4. **Map roles.** Map provider groups/claims onto CuraOS roles so RBAC applies.
 
 !!! tip "Air-gap"
-    The identity service has no external dependency, which keeps the
-    OIDC path viable in an offline or air-gap install. Host the IdP inside the
-    same cluster or network as the rest of CuraOS.
+    The identity service runs inside your own cluster, together with its database,
+    and needs no outside service. That keeps the OIDC path viable in an offline or
+    air-gap install.
 
 ## Troubleshooting
 

@@ -46,6 +46,9 @@ jobs:
           bun install --frozen-lockfile
           pip install -r requirements.txt
 
+      - name: Test
+        run: bun test
+
       - name: Build
         run: |
           bun run build:api

@@ -17,11 +17,11 @@ hero_sub: >-
   own infrastructure, compose only the pieces you need, and extend it through
   documented seams instead of forking it.
 stats:
-  - value: "24"
-    label: Frontend app projects
-  - value: "100"
+  - value: "22"
+    label: Listed frontend app projects
+  - value: "75"
     label: Routed backend services
-  - value: "62"
+  - value: "67"
     label: Shared packages + SDKs
   - value: "4"
     label: Deployment models

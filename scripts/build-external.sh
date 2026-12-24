@@ -64,5 +64,6 @@ if [[ -f "${OUT_DIR}/search/search_index.json" ]]; then
 else
   die "search index missing, browser-side search would not work offline"
 fi
+bun "${REPO_ROOT}/scripts/check-built-pages.ts" "$OUT_DIR" || die "a finished page claims a running installation"
 info "external static site: $OUT_DIR"
 printf '\nbuild-external: PASS\n'

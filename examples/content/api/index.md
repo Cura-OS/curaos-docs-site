@@ -2,7 +2,7 @@
 
 CuraOS exposes its capabilities through an API gateway in front of the backend
 services. The gateway is reached at your deployment host (`https://<your-host>`),
-and it routes to each published service by a path prefix. The current reference deployment runs 75 routed backend services behind the gateway and exposes 162 gateway domains.
+and it routes to each published service by a path prefix. The gateway routes 75 backend services and exposes 162 gateway domains.
 
 !!! note "Event-led first"
     CuraOS is event-led: durable, versioned events are the primary cross-service
@@ -31,7 +31,7 @@ probe liveness without a token. Everything else requires an OIDC access token.
 
 ## Authentication
 
-The API accepts a bearer access token issued by Pocket-ID via the Authorization
+The API accepts a bearer access token issued by the identity service via the Authorization
 Code with PKCE flow. Acquire a token through the OIDC flow (see
 [Auth setup](../auth/index.md)), then send it on each request:
 

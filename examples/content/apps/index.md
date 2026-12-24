@@ -1,13 +1,13 @@
 # Apps guide
 
 CuraOS ships a suite of generated frontend apps. Most are web apps exposed as
-vanity web hosts under your deployment domain; a few (for example Builder Studio)
-run as cluster apps without a public vanity host.
+web hosts under your deployment domain; a few (for example Builder Studio)
+run as cluster apps without a public host. There is no public demo at the moment.
 
 Every web app is generated from the same workflow definitions and domain
 contracts, themed by one shared design system (`@curaos/ui`). Dark mode and
 right-to-left Arabic are built in and persist across reloads. Sign-in is OIDC
-through Pocket-ID, brokered by the identity service into a CuraOS session; some
+through CuraOS's own identity service; some
 apps require an account.
 
 The public web apps fall into three groups: the **Platform** apps for operating
@@ -24,11 +24,11 @@ Operate and build the system itself.
 | Builder | `https://builder.<your-host>` | Low-code app and site builder that generates surfaces from BPM definitions and domain contracts. |
 | Front office | `https://front-office.<your-host>` | Staff-facing operations desk: tasks, calendaring, and day-to-day workflows. |
 | Fleet | `https://fleet.<your-host>` | Vehicle and asset fleet tracking and dispatch. |
-| Login | `https://login.<your-host>` | Shared OIDC sign-in surface (Authorization Code with PKCE via Pocket-ID). |
+| Login | `https://login.<your-host>` | Shared OIDC sign-in surface (Authorization Code with PKCE). |
 
 ## Cluster apps
 
-These app projects are tracked in the repo but are not public vanity web hosts.
+These app projects are tracked in the repo but have no public web host.
 
 | App | Surface | What it does |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Apps are not hand-coded one by one. They are generated from BPM definitions and
 domain contracts and share the `@curaos/ui` design system, so the look, the
 interaction patterns, and the auth flow are consistent across the web suite.
 Each app talks to the backend through the API gateway and authenticates through
-Pocket-ID.
+the identity service.
 
 The personal (`my-*`) and business (`biz-*`) variants of a domain (workflow,
 automation, site, shop, donation) share the same neutral capability underneath;

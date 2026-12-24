@@ -82,10 +82,10 @@ describe("hosting - air-gap invariants", () => {
     expect(df).toMatch(/FROM nginx:[^@]+@sha256:[0-9a-f]{64}/);
   });
 
-  test("GitHub workflows are workflow_dispatch-only (no push/pr/schedule auto-trigger)", () => {
+  test("the Pages workflow publishes on a merge to main or by hand only (no pr/schedule trigger)", () => {
     const wf = readFileSync(join(ROOT, ".github/workflows/pages.yml"), "utf8");
-    expect(wf).toMatch(/on:\s*\n\s*workflow_dispatch:/);
-    expect(wf).not.toMatch(/^\s*push:/m);
+    expect(wf).toMatch(/^on:\n  push:\n    branches: \[main\]\n  workflow_dispatch:\n\n/m);
+    expect(wf.match(/^\s*push:/gm)).toHaveLength(1);
     expect(wf).not.toMatch(/^\s*pull_request:/m);
     expect(wf).not.toMatch(/^\s*schedule:/m);
   });
@@ -186,6 +186,32 @@ describe("scripts/offline-smoke.sh - rejects remote-CDN output", () => {
       const r = sh("scripts/offline-smoke.sh", ["--site", site]);
       expect(r.status).not.toBe(0);
       expect(r.stdout + r.stderr).toMatch(/remote CDN asset references/);
+    } finally {
+      rmSync(site, { recursive: true, force: true });
+    }
+  });
+
+  test("a canonical address passes, every loaded foreign file fails", () => {
+    const site = mkdtempSync(join(tmpdir(), "site-canonical-"));
+    const smoke = (head: string) => {
+      writeFileSync(join(site, "index.html"), `<head>${head}</head>`);
+      return sh("scripts/offline-smoke.sh", ["--site", site]).status;
+    };
+    const canonical = '<link rel="canonical" href="https://docs.example.com/"><link rel="alternate" href="https://docs.example.com/ar/" hreflang="ar">';
+    try {
+      mkdirSync(join(site, "assets"), { recursive: true });
+      mkdirSync(join(site, "search"), { recursive: true });
+      writeFileSync(join(site, "search/search_index.json"), JSON.stringify({ docs: [{ location: "", title: "x", text: "y" }] }));
+      expect(smoke(canonical)).toBe(0);
+      for (const loaded of [
+        '<link rel="stylesheet" href="https://cdn.example.com/x.css">',
+        '<link href="https://cdn.example.com/x.css" rel="stylesheet">',
+        '<link rel="preconnect" href="https://fonts.example.com">',
+        '<link rel="icon" href="//cdn.example.com/x.png">',
+        '<script src="//cdn.example.com/x.js"></script>',
+      ]) {
+        expect(smoke(canonical + loaded), loaded).not.toBe(0);
+      }
     } finally {
       rmSync(site, { recursive: true, force: true });
     }

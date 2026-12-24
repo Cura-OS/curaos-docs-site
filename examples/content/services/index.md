@@ -4,7 +4,7 @@ CuraOS is composed of many small services rather than one monolith. Each service
 owns one capability, ships independently, and is reachable through the API
 gateway under a stable, versioned path prefix. This page explains how services
 are named and layered, and documents the surfaces that are part of the public
-API reference. The current reference deployment routes 75 services through the gateway and exposes 162 gateway domains.
+API reference. The reference design routes 75 services through the gateway and exposes 162 gateway domains.
 
 ## Naming convention
 
@@ -55,8 +55,8 @@ neutral core party and tenancy contracts:
 
 Everything else is internal by construction and is not published. See the
 [API reference](../api/index.md) and [Event contracts](../events/index.md) for
-the published surface, and the generated
-[API & event reference](../reference/index.md) for the versioned contracts.
+the published surface. The generated
+[API & event reference](../reference/index.md) is not published yet.
 
 ## Calling a service
 

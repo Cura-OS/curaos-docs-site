@@ -53,7 +53,7 @@ The platform is built to fail safely:
 
 ## Security operations
 
-- **Authentication** is OIDC with PKCE via Pocket-ID. See
+- **Authentication** is OIDC with PKCE via CuraOS's own identity service. See
   [Auth setup](../auth/index.md).
 - **Authorization** is RBAC with optional ABAC.
 - **Audit** is tamper-evident; privileged actions follow an approval path.
@@ -71,8 +71,8 @@ existing module.
 
 ## Edge and routing
 
-In the reference deployment, ingress-nginx routes in-cluster, and the public edge
-is Caddy plus Cloudflare for TLS and a public hostname. For a private or air-gap
+In the reference design, ingress-nginx routes in-cluster, and a public edge such
+as Caddy adds TLS and a public hostname. For a private or air-gap
 install, the public edge is optional; the ingress controller is enough.
 
 The full security model, the GDPR and HIPAA posture, and the operator's share of

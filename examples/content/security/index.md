@@ -17,7 +17,7 @@ The security model is layered, so a single failure does not expose tenant data.
 
 Authentication
 :   OpenID Connect (OIDC) with the Authorization Code flow plus PKCE. The
-    reference identity provider is Pocket-ID. The apps are browser-based public
+    identity provider is CuraOS's own identity service. The apps are browser-based public
     clients with no client secret; PKCE binds an authorization code to the client
     that requested it. Strong-auth options (MFA, modern password hashing,
     hardware keys) are supported at the provider. See [Auth setup](../auth/index.md).
@@ -102,8 +102,8 @@ Data integrity is part of the security posture, not separate from it:
 
 ## Supply-chain and build integrity
 
-- **Signed images.** The reference deployment publishes signed container images,
-  so an operator can verify provenance before running them.
+- **Signed images.** Container images are signed with our own key; there is no public
+  image download at the moment.
 - **Pinned dependencies.** Dependencies are pinned and dependency surfaces are
   scanned.
 - **Air-gap viable.** Images and charts contain no remote dependencies, so a

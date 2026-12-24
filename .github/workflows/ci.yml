@@ -23,8 +23,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup Python
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12.16"
+
+      - name: Install the site builder
+        run: pip install -r requirements.txt
+
       - name: Run repository CI gate
         run: bun run ci
+
+      - name: Build as published
+        run: bash scripts/build-pages.sh
     timeout-minutes: 30
     defaults:
       run:

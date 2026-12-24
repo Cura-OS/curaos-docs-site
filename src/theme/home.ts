@@ -57,7 +57,7 @@ export function emitHomeTemplate(): string {
       icon: "compass",
       title: "Getting started",
       blurb:
-        "The short tour: the core concepts, the live surfaces, and your first steps through the platform.",
+        "The short tour: the core concepts, the surfaces a deployment has, and your first steps through the platform.",
       href: "getting-started/",
       feature: true,
     },
@@ -88,7 +88,7 @@ export function emitHomeTemplate(): string {
     {
       icon: "key",
       title: "Auth setup",
-      blurb: "Pocket-ID OIDC and the Authorization Code with PKCE flow.",
+      blurb: "OpenID Connect sign-in with the Authorization Code and PKCE flow.",
       href: "auth/",
     },
   ];
@@ -167,15 +167,15 @@ ${cardHtml}
 
   <section class="home-section" aria-labelledby="cura-status-h">
     <p class="eyebrow">Honest status</p>
-    <h2 id="cura-status-h">Shipped today, and on the roadmap</h2>
-    <p class="section-lead">CuraOS is pre-1.0 and in active development. Capability claims that are not yet generally available are framed as design intent, not shipped behavior.</p>
+    <h2 id="cura-status-h">Built so far, and on the roadmap</h2>
+    <p class="section-lead">CuraOS is pre-1.0 and in active development. There is no public demo at the moment. Capability claims that are not yet generally available are framed as design intent, not shipped behavior.</p>
     <div class="home-status">
       <div class="col shipped">
-        <h3><span class="dot" aria-hidden="true"></span>Running today</h3>
+        <h3><span class="dot" aria-hidden="true"></span>Built so far</h3>
         <ul>
-          <li>${CHECK}<span>Frontend apps on their own subdomains, one design system, dark mode and Arabic RTL that persist.</span></li>
+          <li>${CHECK}<span>Frontend apps with one design system, dark mode and Arabic RTL that persist.</span></li>
           <li>${CHECK}<span>Neutral core plus Health and personal/business variants behind an API gateway.</span></li>
-          <li>${CHECK}<span>OIDC single sign-on through Pocket-ID (Authorization Code with PKCE), brokered into a session.</span></li>
+          <li>${CHECK}<span>OIDC single sign-on through the platform's own identity service (Authorization Code with PKCE), brokered into a session.</span></li>
           <li>${CHECK}<span>Self-hosted runtime: Kubernetes, CNPG-managed PostgreSQL, Valkey, and an ingress controller.</span></li>
         </ul>
       </div>

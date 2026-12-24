@@ -23,11 +23,12 @@ log "1 index.html present + relative assets"
 # Assert no remote CDN script/link in <head>. The Material 'offline' plugin
 # self-contains assets; a remote http(s) <script src>/<link href> in the head
 # would break air-gap rendering.
-if grep -Eo '<(script|link)[^>]+(src|href)="https?://[^"]+"' "${SITE}/index.html" >/tmp/_offline_cdn_hits 2>/dev/null; then
-  if [[ -s /tmp/_offline_cdn_hits ]]; then
-    cat /tmp/_offline_cdn_hits >&2
-    die "remote CDN asset references found in index.html, not air-gap safe"
-  fi
+# canonical, alternate, prev and next only name an address, no browser loads them; the published build has them.
+remote="$(grep -Eio '<(script|link)[^>]+(src|href)=["'"'"']?(https?:)?//[^>]*>' "${SITE}/index.html" \
+  | grep -Eiv '^<link[^>]* rel=["'"'"']?(canonical|alternate|prev|next)["'"'"' >]' || true)"
+if [[ -n "$remote" ]]; then
+  printf '%s\n' "$remote" >&2
+  die "remote CDN asset references found in index.html, not air-gap safe"
 fi
 info "no remote CDN asset references in index.html"
 

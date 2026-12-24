@@ -26,11 +26,23 @@ describe("no page claims a running installation", () => {
       "the live\n surfaces",
       "The current reference deployment routes",
       '<a href="https://admin.abualruz.com">Admin</a>',
+      "https://docs.curaos.abualruz.com",
+      "open admin.curaos.abualruz.com",
+      "The live reference deployment runs on one node",
+      "This is how the live reference runs",
+      "The apps are reachable today",
+      "The gateway is live",
+      "It is currently running",
+      "docs are already proven zero-egress",
+      "the reference publishes signed images to GHCR",
+      '<meta name="description" content="The live demo of CuraOS">',
+      '<svg aria-label="Pocket-ID"></svg>',
+      '<img alt="live surfaces" title="x">',
       "النشر الحي حقيقي",
     ]) {
       expect(untrueClaims(visibleText(old)), old).toHaveLength(1);
     }
-    expect(untrueClaims(visibleText('PII live in overlay schemas <a href="https://curaos.abualruz.com">'))).toEqual([]);
+    expect(untrueClaims(visibleText('PII live in overlay schemas <a href="https://curaos.abualruz.com">, https://curaos-docs.abualruz.com/auth/'))).toEqual([]);
   });
 
   test("the numbers on the home page are the ones the other pages name", () => {

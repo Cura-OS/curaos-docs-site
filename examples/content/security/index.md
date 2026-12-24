@@ -102,8 +102,8 @@ Data integrity is part of the security posture, not separate from it:
 
 ## Supply-chain and build integrity
 
-- **Signed images.** The reference deployment publishes signed container images,
-  so an operator can verify provenance before running them.
+- **Signed images.** Container images are signed with our own key; there is no public
+  image download at the moment.
 - **Pinned dependencies.** Dependencies are pinned and dependency surfaces are
   scanned.
 - **Air-gap viable.** Images and charts contain no remote dependencies, so a

@@ -191,6 +191,32 @@ describe("scripts/offline-smoke.sh - rejects remote-CDN output", () => {
     }
   });
 
+  test("a canonical address passes, every loaded foreign file fails", () => {
+    const site = mkdtempSync(join(tmpdir(), "site-canonical-"));
+    const smoke = (head: string) => {
+      writeFileSync(join(site, "index.html"), `<head>${head}</head>`);
+      return sh("scripts/offline-smoke.sh", ["--site", site]).status;
+    };
+    const canonical = '<link rel="canonical" href="https://docs.example.com/"><link rel="alternate" href="https://docs.example.com/ar/" hreflang="ar">';
+    try {
+      mkdirSync(join(site, "assets"), { recursive: true });
+      mkdirSync(join(site, "search"), { recursive: true });
+      writeFileSync(join(site, "search/search_index.json"), JSON.stringify({ docs: [{ location: "", title: "x", text: "y" }] }));
+      expect(smoke(canonical)).toBe(0);
+      for (const loaded of [
+        '<link rel="stylesheet" href="https://cdn.example.com/x.css">',
+        '<link href="https://cdn.example.com/x.css" rel="stylesheet">',
+        '<link rel="preconnect" href="https://fonts.example.com">',
+        '<link rel="icon" href="//cdn.example.com/x.png">',
+        '<script src="//cdn.example.com/x.js"></script>',
+      ]) {
+        expect(smoke(canonical + loaded), loaded).not.toBe(0);
+      }
+    } finally {
+      rmSync(site, { recursive: true, force: true });
+    }
+  });
+
   test("passes on a self-contained site with a non-empty search index", () => {
     const site = mkdtempSync(join(tmpdir(), "site-ok-"));
     try {

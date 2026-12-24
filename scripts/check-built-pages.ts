@@ -4,13 +4,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const CLAIMS =
-  /Pocket-?ID|running today|shipped today|right now|live (?:surfaces?|demo|deployment|now)|current reference deployment|https?:\/\/(?!curaos(?:-docs)?\.)[a-z0-9-]+\.abualruz\.com|الواجهات الحية|النشر الحي/gi;
+  /Pocket-?ID|(?:running|shipped|reachable|available) today|right now|(?:reachable|available|running) now|currently (?:running|live|reachable)|\b(?:is|are) live\b|\blive (?:surfaces?|demo|deployment|reference|now)|current reference deployment|proven zero-egress|zero-egress (?:is )?(?:already )?proven|publishes signed|(?<![\w.-])(?!curaos(?:-docs)?\.abualruz)(?:[a-z0-9-]+\.)+abualruz\.com|الواجهات الحية|النشر الحي/gi;
 
+/** The words of a page, with its link targets and the texts that only screen readers and search engines see. */
 export const visibleText = (html: string) =>
   html
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/gi, " $1 ")
-    .replace(/<[^>]+>/g, " ")
+    .replace(/<[^>]+>/g, (tag) => [...tag.matchAll(/\s(?:href|content|alt|aria-label|title)="([^"]*)"/gi)].map((match) => ` ${match[1]} `).join(" ") || " ")
     .replace(/\s+/g, " ");
 
 export const untrueClaims = (text: string) => [...text.matchAll(CLAIMS)].map((match) => match[0]);

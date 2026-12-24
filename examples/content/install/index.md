@@ -20,7 +20,7 @@ same artifacts.
 | Cloud SaaS | Per tenant (schema or DB) | Vendor managed, horizontal scale |
 | On-prem | Single tenant | Your infrastructure, overlays opt-in. This is how our reference installation was run. |
 | Hybrid | Vendor control plane + your data plane | Audit and secrets stay on your infrastructure |
-| Home lab / air-gap | Single tenant, offline | Same artifacts, zero external calls |
+| Home lab / air-gap | Single tenant, offline | Same artifacts, designed for zero external calls |
 
 ## Prerequisites
 
@@ -35,7 +35,8 @@ The reference runtime uses:
 - **Public edge** (optional): Caddy plus Cloudflare in front of the ingress for
   TLS and a public hostname. Not required for a private or air-gap install.
 - **Container images**: the service and migrator images, pulled from your
-  registry (the reference publishes signed images to GHCR).
+  registry. Container images are signed with our own key; there is no public
+  image download at the moment.
 
 ## Install order
 
@@ -88,10 +89,10 @@ The [API reference](../api/index.md) lists the service path prefixes you can pro
 
 ## Air-gap
 
-CuraOS is designed for zero-egress, fully offline installs (the same artifacts,
-no external calls). The platform's own infrastructure and the public website and
-docs are already proven zero-egress. A full product tenant air-gap install is on
-the roadmap rather than proven at scale today; the design ships images and charts
-that contain no remote dependencies so the offline path stays viable.
+CuraOS is designed to run without any connection to the internet. In June 2026 a
+test cluster showed that our network rule stops an application from reaching the
+internet; an offline installation of the complete platform has not been tested
+yet. It is on the roadmap. The design ships images and charts that contain no
+remote dependencies so the offline path stays viable.
 
 Continue with [Auth setup](../auth/index.md) and [Operations](../operations/index.md).

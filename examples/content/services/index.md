@@ -55,8 +55,8 @@ neutral core party and tenancy contracts:
 
 Everything else is internal by construction and is not published. See the
 [API reference](../api/index.md) and [Event contracts](../events/index.md) for
-the published surface, and the generated
-[API & event reference](../reference/index.md) for the versioned contracts.
+the published surface. The generated
+[API & event reference](../reference/index.md) is not published yet.
 
 ## Calling a service
 

@@ -48,8 +48,8 @@ describe("no page claims a running installation", () => {
   test("the numbers on the home page are the ones the other pages name", () => {
     const home = readFileSync(join(import.meta.dir, "../examples/content/index.md"), "utf8");
     const services = readFileSync(join(import.meta.dir, "../examples/content/services/index.md"), "utf8");
-    const routed = home.match(/value: "(\d+)"\n\s+label: Routed backend services/)?.[1];
+    const routed = home.match(/value: "(\d+)"\n\s+label: Backend services in the gateway configuration/)?.[1];
     expect(routed).toBeDefined();
-    expect(services).toContain(`routes ${routed} services`);
+    expect(services).toContain(`domains to ${routed} backend services.`);
   });
 });

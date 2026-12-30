@@ -4,7 +4,7 @@ CuraOS is composed of many small services rather than one monolith. Each service
 owns one capability, ships independently, and is reachable through the API
 gateway under a stable, versioned path prefix. This page explains how services
 are named and layered, and documents the surfaces that are part of the public
-API reference. The gateway configuration maps 187 generated `/api/v1` domains to 79 backend services.
+API reference. The gateway configuration maps 186 generated `/api/v1` domains to 78 backend services.
 
 ## Naming convention
 

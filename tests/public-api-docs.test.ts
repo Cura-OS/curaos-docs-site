@@ -1,8 +1,9 @@
 // Deny-by-default is the security property under test: an internal surface must
 // NEVER reach generated output, and a garbled/empty allowlist must publish
 // nothing (fail closed).
-import { describe, test, expect } from "bun:test";
-import { readFileSync, existsSync, rmSync, readdirSync } from "node:fs";
+import { afterEach, describe, test, expect } from "bun:test";
+import { readFileSync, existsSync, mkdtempSync, rmSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   loadTierConfig,
@@ -32,14 +33,25 @@ describe("isPublic (deny-by-default)", () => {
   });
 });
 
+const temporaryDirs = new Set<string>();
+function temporaryDir() {
+  const dir = mkdtempSync(join(tmpdir(), "public-api-docs-"));
+  temporaryDirs.add(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of temporaryDirs) rmSync(dir, { recursive: true, force: true });
+  temporaryDirs.clear();
+});
+
 describe("loadTierConfig fails closed", () => {
   test("garbled allowlists collapse to empty (deny all)", async () => {
-    const p = join(import.meta.dir, "_bad-tier.json");
+    const p = join(temporaryDir(), "bad-tier.json");
     await Bun.write(p, JSON.stringify({ defaultTier: "internal", http: "oops", events: null }));
     const cfg = loadTierConfig(p);
     expect(cfg.http.public).toEqual([]);
     expect(cfg.events.public).toEqual([]);
-    rmSync(p, { force: true });
   });
   test("shipped config: UD-8-approved neutral GA surface only, deny-by-default preserved", () => {
     const cfg = loadTierConfig(join(ROOT, "config", "api-tiers.json"));
@@ -117,10 +129,9 @@ describe("deny-by-default auth note (security posture, derived from responses)",
 });
 
 describe("generate (end-to-end deny-by-default, versioned)", () => {
-  const out = join(import.meta.dir, "_gen-out");
   const V = "v9.9";
   test("publishes public surface under version dir, denies internal surface", () => {
-    rmSync(out, { recursive: true, force: true });
+    const out = temporaryDir();
     const cfg = loadTierConfig(join(FIXTURE, "api-tiers.json"));
     const res = generate(SPECS, out, cfg, V);
 
@@ -146,11 +157,10 @@ describe("generate (end-to-end deny-by-default, versioned)", () => {
     const httpIndex = readFileSync(join(out, "api", V, "index.md"), "utf8");
     expect(httpIndex).toContain("[public-thing-service](services/public-thing-service.md)");
 
-    rmSync(out, { recursive: true, force: true });
   });
 
   test("switcher accumulates multiple versions, newest first", () => {
-    rmSync(out, { recursive: true, force: true });
+    const out = temporaryDir();
     const cfg: TierConfig = { defaultTier: "internal", http: { public: [] }, events: { public: [] } };
     generate(SPECS, out, cfg, "v1.1");
     generate(SPECS, out, cfg, "v1.2");
@@ -159,7 +169,6 @@ describe("generate (end-to-end deny-by-default, versioned)", () => {
     const iPrev = switcher.indexOf("v1.1");
     expect(iCur).toBeGreaterThanOrEqual(0);
     expect(iPrev).toBeGreaterThan(iCur); // newest listed first
-    rmSync(out, { recursive: true, force: true });
   });
 
   test("listVersions is numeric-aware: v1.10 outranks v1.9 (not lexicographic)", () => {
@@ -171,11 +180,10 @@ describe("generate (end-to-end deny-by-default, versioned)", () => {
   });
 
   test("empty allowlist publishes nothing (deny all)", () => {
-    rmSync(out, { recursive: true, force: true });
+    const out = temporaryDir();
     const cfg: TierConfig = { defaultTier: "internal", http: { public: [] }, events: { public: [] } };
     const res = generate(SPECS, out, cfg, V);
     expect(res.published.length).toBe(0);
     expect(res.denied.length).toBe(4);
-    rmSync(out, { recursive: true, force: true });
   });
 });

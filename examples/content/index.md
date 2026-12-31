@@ -19,7 +19,7 @@ hero_sub: >-
 stats:
   - value: "22"
     label: Listed frontend app projects
-  - value: "76"
+  - value: "79"
     label: Backend services in the gateway configuration
   - value: "67"
     label: Shared packages + SDKs

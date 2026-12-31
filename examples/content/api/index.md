@@ -2,7 +2,7 @@
 
 CuraOS exposes its capabilities through an API gateway in front of the backend
 services. The gateway is reached at your deployment host (`https://<your-host>`),
-and it routes to each published service by a path prefix. The gateway configuration maps 165 generated `/api/v1` domains to 76 backend services.
+and it routes to each published service by a path prefix. The gateway configuration maps 187 generated `/api/v1` domains to 79 backend services.
 
 !!! note "Event-led first"
     CuraOS is event-led: durable, versioned events are the primary cross-service
